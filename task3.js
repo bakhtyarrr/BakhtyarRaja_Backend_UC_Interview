@@ -46,8 +46,9 @@ async function getData() {
   await Eps.insertMany(result_episodes, { ordered: false });
   console.log("Seeded from API successfully");
 
-  app.get("/api/episodes", (req, res) => {
-    return res.status(200).json(result_episodes);
+app.get("/api/episodes", async (req, res) => {
+    const allEps = await Eps.find({});
+    res.status(200).json(allEps);
   });
 
   app.get("/api/episodes/:id", (req, res) => {
