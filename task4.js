@@ -81,7 +81,7 @@ async function getData() {
     await Eps.findByIdAndUpdate(episodeId, {
       summary: "A chemistry teacher's life changes forever",
     });
-    return res.json({ status: "success" });
+    return res.status(200).json({ status: "success" });
   });
 
   //return response_episodes.season;
@@ -93,7 +93,7 @@ async function getData() {
 
   app.put("/api/episodes/:id", async (req, res) => {
     const episodeId = req.params.id;
-    const finder = { id: episodeId };
+    const finder = { _id: episodeId };
     //const filter = { _id: episodeId };
     await Eps.replaceOne(finder, {
       id: 1,
